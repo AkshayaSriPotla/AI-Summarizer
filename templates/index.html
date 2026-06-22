@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoteDistill — AI Summarizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-mark">◈</span>
+      <span class="logo-text">NoteDistill</span>
+    </div>
+    <div class="header-tag">T5 · BART · HuggingFace</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Turn verbose text<br /><em>into clarity.</em></h1>
+      <p class="subtitle">Compare T5's structured precision against BART's fluent prose — side by side.</p>
+    </section>
+
+    <section class="input-section">
+      <div class="input-wrapper">
+        <div class="input-header">
+          <label for="text-input">Your Text</label>
+          <span class="word-counter" id="word-counter">0 words</span>
+        </div>
+        <textarea
+          id="text-input"
+          placeholder="Paste your article, notes, or long-form content here…"
+          rows="10"
+        ></textarea>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>Model</label>
+          <div class="toggle-group">
+            <button class="toggle active" data-value="both">Both</button>
+            <button class="toggle" data-value="t5">T5</button>
+            <button class="toggle" data-value="bart">BART</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Max Length <span class="value-display" id="max-val">150</span></label>
+          <input type="range" id="max-length" min="60" max="300" value="150" />
+        </div>
+
+        <div class="control-group">
+          <label>Min Length <span class="value-display" id="min-val">40</span></label>
+          <input type="range" id="min-length" min="10" max="100" value="40" />
+        </div>
+
+        <button class="summarize-btn" id="summarize-btn">
+          <span class="btn-text">Distill →</span>
+          <span class="btn-loading" hidden>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="results-header">
+        <h2>Summaries</h2>
+        <div class="input-stats" id="input-stats"></div>
+      </div>
+
+      <div class="cards" id="cards-container">
+        <!-- Cards injected by JS -->
+      </div>
+    </section>
+
+    <div class="error-banner" id="error-banner" hidden>
+      <span class="error-icon">⚠</span>
+      <span id="error-text"></span>
+    </div>
+  </main>
+
+  <footer>
+    <span>Built with Flask · HuggingFace Transformers · T5-small · BART-large-cnn</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
